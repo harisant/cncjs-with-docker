@@ -5,6 +5,7 @@ services:
     restart: unless-stopped
     ports:
       - "${CNCJS_PORT:-8000}:8000"
+    command: ["--allow-remote-access"]
     volumes:
       - ./watch:/root/watch
     devices:
