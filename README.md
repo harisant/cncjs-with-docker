@@ -23,7 +23,7 @@ docker compose up -d
 
 Akses antarmuka web melalui browser:
 - **CNCjs**: `http://localhost:8000` *(sesuaikan dengan `CNCJS_PORT`)*
-- **File Manager (Filebrowser)**: `http://localhost:8080` *(sesuaikan dengan `FILEBROWSER_PORT`; login default: `admin` / `admin`)*
+- **File Manager (Filebrowser)**: `http://localhost:8080` *(sesuaikan dengan `FILEBROWSER_PORT`; login default: `admin` / `admin`, atau jika gagal cek password acak di `docker compose logs filebrowser`)*
 
 ## Perintah Lainnya
 
@@ -43,4 +43,8 @@ Akses antarmuka web melalui browser:
 ## Catatan
 
 - **Folder Watch**: Direktori `./watch` di host terhubung ke `/root/watch` di dalam container untuk menyimpan atau membaca file G-code.
+- **Permission Folder `./watch` (Error Forbidden di Filebrowser)**: Jika muncul error *Forbidden* saat membuat folder atau upload di Filebrowser, ubah kepemilikan folder `./watch` di host agar bisa ditulis oleh container Filebrowser (`UID 1000`):
+  ```bash
+  sudo chown -R 1000:1000 ./watch
+  ```
 - **Akses USB Serial**: Konfigurasi `devices` di `docker-compose.yml` ditujukan untuk host **Linux**. Di **macOS / Windows** (Docker Desktop), passthrough perangkat USB serial langsung ke container tidak didukung oleh VM Docker Desktop.
