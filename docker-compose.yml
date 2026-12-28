@@ -1,0 +1,11 @@
+services:
+  cncjs:
+    image: cncjs/cncjs:${CNCJS_VERSION:-v1.14.2}
+    container_name: cncjs
+    restart: unless-stopped
+    ports:
+      - "${CNCJS_PORT:-8000}:8000"
+    volumes:
+      - ./watch:/root/watch
+    devices:
+      - ${USB_DEVICE:-/dev/ttyUSB0}:${USB_DEVICE:-/dev/ttyUSB0}
