@@ -5,8 +5,17 @@ services:
     restart: unless-stopped
     ports:
       - "${CNCJS_PORT:-8000}:8000"
-    command: ["--allow-remote-access"]
+    command: ["--allow-remote-access", "--watch-directory", "/root/watch"]
     volumes:
       - ./watch:/root/watch
     devices:
       - ${USB_DEVICE:-/dev/ttyUSB0}:${USB_DEVICE:-/dev/ttyUSB0}
+
+  filebrowser:
+    image: filebrowser/filebrowser:latest
+    container_name: cncjs-files
+    restart: unless-stopped
+    ports:
+      - "${FILEBROWSER_PORT:-8080}:80"
+    volumes:
+      - ./watch:/srv

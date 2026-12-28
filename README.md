@@ -11,6 +11,7 @@ Konfigurasi Docker Compose untuk menjalankan [CNCjs](https://hub.docker.com/r/cn
 2. Sesuaikan nilai di `.env` bila diperlukan:
    - `CNCJS_VERSION`: Versi tag image Docker CNCjs (default: `v1.14.2`).
    - `CNCJS_PORT`: Port host untuk mengakses antarmuka web CNCjs (default: `8000`).
+   - `FILEBROWSER_PORT`: Port host untuk mengakses web UI pengelola file (default: `8080`).
    - `USB_DEVICE`: Path perangkat serial USB di host Linux (default: `/dev/ttyUSB0`, bisa diganti misalnya ke `/dev/ttyACM0`).
 
 ## Cara Menjalankan
@@ -20,11 +21,9 @@ Jalankan container di background:
 docker compose up -d
 ```
 
-Akses antarmuka web CNCjs melalui browser di:
-```
-http://localhost:8000
-```
-*(sesuaikan port jika `CNCJS_PORT` diubah)*
+Akses antarmuka web melalui browser:
+- **CNCjs**: `http://localhost:8000` *(sesuaikan dengan `CNCJS_PORT`)*
+- **File Manager (Filebrowser)**: `http://localhost:8080` *(sesuaikan dengan `FILEBROWSER_PORT`; login default: `admin` / `admin`)*
 
 ## Perintah Lainnya
 
